@@ -95,7 +95,8 @@ export function SeatPickerCard() {
   }, [fullRows, remainder, totalSeats]);
 
   const renderSeatButton = (seatNumber) => {
-    const isOccupied = seatNumber === 1 || occupiedSeats.has(seatNumber);
+    // Seat 3 is the co-pilot's (public.copilot_seat_number()); seat 1 is an ordinary seat.
+    const isOccupied = seatNumber === 3 || occupiedSeats.has(seatNumber);
     const isSelected = selectedSeat === seatNumber;
 
     return (
